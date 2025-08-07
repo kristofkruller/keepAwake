@@ -1,4 +1,5 @@
 const { formatDuration, randInt } = require('./helpers.js');
+const { mouse, Point } = require('@nut-tree-fork/nut-js');
 
 let intervalId = null;
 let startTime = null;
@@ -10,12 +11,12 @@ async function moveMouse() {
 
   const newPos = new Point(before.x + deltaX, before.y + deltaY);
 
-  console.log(`[${new Date().toLocaleTimeString()}] Eredeti: (${before.x}, ${before.y}) → Mozgatás: (${newPos.x}, ${newPos.y})`);
+  console.log(`[${new Date().toLocaleTimeString()}] Eredeti: (${before.x}, ${before.y}) Mozgatas: (${newPos.x}, ${newPos.y})`);
 
   await mouse.setPosition(newPos);
   await mouse.setPosition(before);
 
-  console.log(`[${new Date().toLocaleTimeString()}] Visszaállítva: (${before.x}, ${before.y})`);
+  console.log(`[${new Date().toLocaleTimeString()}] Visszaallitva: (${before.x}, ${before.y})`);
 }
 
 // random idozites
@@ -29,7 +30,7 @@ function scheduleNextMove() {
 
 function startKeepAwake() {
   if (intervalId) {
-    console.log('KeepAwake már fut.');
+    console.log('KeepAwake mar fut.');
     return;
   }
   startTime = Date.now();
@@ -39,13 +40,13 @@ function startKeepAwake() {
 
 function stopKeepAwake() {
   if (!intervalId) {
-    console.log('KeepAwake nincs futásban.');
+    console.log('KeepAwake nincs futasban.');
     return;
   }
   clearTimeout(intervalId);
   intervalId = null;
   const duration = Date.now() - startTime;
-  console.log(`KeepAwake leállt. Futási idő: ${formatDuration(duration)}.`);
+  console.log(`KeepAwake leallt. Futasi ido: ${formatDuration(duration)}.`);
   startTime = null;
 }
 

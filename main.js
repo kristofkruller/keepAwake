@@ -9,7 +9,7 @@ app.whenReady().then(() => {
     { label: 'Start KeepAwake', click: startKeepAwake },
     { label: 'Stop KeepAwake', click: stopKeepAwake },
     { type: 'separator' },
-    { label: 'Kilépés', role: 'quit' }
+    { label: 'Kilepes', role: 'quit' }
   ]);
   tray.setToolTip('KeepAwake app');
   tray.setContextMenu(contextMenu);
